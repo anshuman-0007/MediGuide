@@ -5,11 +5,14 @@
 const mysql = require("mysql2/promise");
 require("dotenv").config();
 
-// Enable TLS/SSL when connecting to cloud MySQL providers (e.g. TiDB Cloud)
-const sslConfig =
-    process.env.DB_SSL === "true"
-        ? { ssl: { minVersion: "TLSv1.2", rejectUnauthorized: true } }
-        : {};
+// Enable TLS/SSL when DB_SSL=true or when connecting to TiDB Cloud
+const useSsl =
+    process.env.DB_SSL === "true" ||
+    (process.env.DB_HOST || "").includes("tidbcloud.com");
+
+const sslConfig = useSsl
+    ? { ssl: { minVersion: "TLSv1.2", rejectUnauthorized: false } }
+    : {};
 
 // Create a reusable MySQL connection pool
 const pool = mysql.createPool({

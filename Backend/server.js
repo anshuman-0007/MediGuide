@@ -791,9 +791,14 @@ app.get("/api/admin/stats", requireRole("admin"), async (req, res) => {
 // 9. FALLBACK & SERVER START
 // ============================================================
 
-// Health check route (useful for Render deployment)
-app.get("/health", (req, res) => {
-    res.json({ status: "ok" });
+// Health check route (shows database connection status without exposing secrets)
+app.get("/health", async (req, res) => {
+    try {
+        await db.query("SELECT 1");
+        return res.json({ status: "ok", db: "connected" });
+    } catch (error) {
+        return res.json({ status: "ok", db: "error", message: error.message });
+    }
 });
 
 // Serve index.html for root path
