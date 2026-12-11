@@ -5,10 +5,10 @@
 const mysql = require("mysql2/promise");
 require("dotenv").config();
 
-// Optional SSL support for cloud MySQL providers (e.g. Aiven, TiDB on Render)
+// Enable TLS/SSL when connecting to cloud MySQL providers (e.g. TiDB Cloud)
 const sslConfig =
     process.env.DB_SSL === "true"
-        ? { ssl: { rejectUnauthorized: false } }
+        ? { ssl: { minVersion: "TLSv1.2", rejectUnauthorized: true } }
         : {};
 
 // Create a reusable MySQL connection pool
