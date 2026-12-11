@@ -1,0 +1,25 @@
+{
+  "name": "mediguide-backend",
+  "version": "1.0.0",
+  "description": "MediGuide - Doctor Patient Management System (B.Tech Mini Project)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mediguide",
+    "healthcare",
+    "express",
+    "mini-project"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "mysql2": "^3.11.5"
+  }
+}
